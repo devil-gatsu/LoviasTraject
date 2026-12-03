@@ -1,0 +1,1 @@
+V1.5: selecione manualmente Space/Slice. Alt esquerdo inicia uma carga por alvo, monitorando scene.power e scene.charging; soltura no primeiro valor >= meta. Somente treino contra bots e turno próprio. Eventos sintéticos podem ser rejeitados. A soltura em interrupções pode disparar parcialmente. Sem teste no jogo. A trajetória continua sem colisão de terreno.

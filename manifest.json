@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "GBW Trajectory Training",
+  "version": "1.9.1",
+  "permissions": [
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gbw.gg/*",
+        "https://*.gbw.gg/*"
+      ],
+      "js": [
+        "state-tracker.js",
+        "camera-live-core.js",
+        "terrain-live.js",
+        "camera-live.js",
+        "fire-observer.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://gbw.gg/*",
+        "https://*.gbw.gg/*"
+      ],
+      "js": [
+        "reference-shots.js",
+        "mobile-params.js",
+        "shot-specials.js",
+        "maps.js",
+        "shot-models.js",
+        "trico-t2-calibracao.js",
+        "physics.js",
+        "trico-t2.js",
+        "turtle-t2.js",
+        "boomer-curves.js",
+        "tornado-projection.js",
+        "solver.js",
+        "trajectory.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
