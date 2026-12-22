@@ -113,6 +113,18 @@
     overlay.style.cssText =
       "position:fixed;pointer-events:none;z-index:2147483646;overflow:hidden";
     document.body.append(overlay);
+
+    // Persistent on-screen product branding, independent of trajectory state.
+    const brand = document.createElement("div");
+    brand.textContent = "MathMagic Aim";
+    brand.setAttribute("role", "img");
+    brand.setAttribute("aria-label", "MathMagic Aim");
+    brand.style.cssText =
+      "position:fixed;right:14px;bottom:12px;z-index:2147483647;pointer-events:none;" +
+      "padding:6px 10px;border:1px solid rgba(120,190,255,.45);border-radius:6px;" +
+      "background:rgba(10,18,32,.78);color:#8fd0ff;font:600 13px Arial,sans-serif;" +
+      "letter-spacing:.35px;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px rgba(0,0,0,.25)";
+    document.body.append(brand);
     loop();
   }
   window.addEventListener(
