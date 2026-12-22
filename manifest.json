@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "GBW Trajectory Training",
-  "version": "1.9.1",
+  "name": "MathMagic Aim",
+  "version": "1.9.2",
   "permissions": [
     "activeTab"
   ],
