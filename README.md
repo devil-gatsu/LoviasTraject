@@ -72,3 +72,21 @@ O script valida o JSON do Manifest V3, branding/versão, arquivos JS declarados 
 ## Desenvolvimento
 
 O projeto usa JavaScript vanilla e Manifest V3. Não há etapa de build configurada atualmente. Faça alterações pequenas, revise os arquivos que dependem de cada módulo e execute o checklist manual antes de publicar uma versão.
+
+## Limites de precisão e calibração
+
+- A extensão apresenta estimativas experimentais, não uma garantia de acerto.
+- Os parâmetros por mobile e tiro ainda dependem de validação com disparos reais; o catálogo `mobile-params.js` se declara não calibrado.
+- A calibração automática existente ajusta apenas o atraso de liberação da barra de força com base em eventos de disparo observados. Ela **não** calibra gravidade, velocidade, vento, ângulo, colisão ou raio de explosão.
+- A máscara de terreno usada no Nak T2 é provisória e o alinhamento câmera/terreno ainda não foi validado; a extensão deve sinalizar esse estado.
+- Não use a automação de força se a partida, o turno, o ângulo ou os dados da câmera estiverem inconsistentes. Interromper a carga pode liberar o tiro, conforme o comportamento do jogo.
+- Para avançar a calibração balística, registre para cada tiro: mobile, tiro (1/2/SS), mapa, vento, ângulo, força, posição inicial, ponto de impacto observado e diferença entre previsto e real. Use uma amostra variada e repetível antes de ajustar coeficientes.
+
+### Testes manuais obrigatórios antes de confiar nas previsões
+
+1. Confirmar que o overlay aparece apenas em uma partida ativa e some em lobby, loading ou fim de partida.
+2. Testar cada mobile e cada tipo de tiro em vento zero, vento positivo e negativo.
+3. Comparar trajetória prevista e real em distâncias curtas, médias e longas.
+4. Verificar mudança de câmera, escala, espelhamento, terreno destruído e mudança de turno.
+5. Confirmar que Ctrl seleciona alvo, Esc limpa seleção e Alt esquerdo só inicia carga quando os dados e a solução estão atualizados.
+6. Confirmar que a extensão não envia dados de conta, chat ou partidas para serviços externos.
