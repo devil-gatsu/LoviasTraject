@@ -59,6 +59,16 @@ Faça estes testes após atualizar a extensão ou quando GBW.gg mudar:
 
 A extensão não solicita credenciais nem possui backend. Os dados de calibração são locais. Os scripts de observação devem validar origem, tamanho e formato dos dados recebidos e evitar executar conteúdo recebido como código.
 
+## Checks automatizados
+
+Com Node.js instalado, na raiz do repositório execute:
+
+```bash
+node scripts/check-repo.mjs
+```
+
+O script valida o JSON do Manifest V3, branding/versão, arquivos JS declarados no manifesto, duplicações e sintaxe JavaScript usando `node --check`. Ele não substitui testes de integração nem valida a física dentro do jogo.
+
 ## Desenvolvimento
 
 O projeto usa JavaScript vanilla e Manifest V3. Não há etapa de build configurada atualmente. Faça alterações pequenas, revise os arquivos que dependem de cada módulo e execute o checklist manual antes de publicar uma versão.
