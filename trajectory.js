@@ -83,12 +83,16 @@
     );
   }
   function valid(c) {
-    const p = c?.scenePlayers || [];
+    const players = c?.scenePlayers;
+    // Fail closed on stale, partial, or malformed scene snapshots.
+    // Multiplayer snapshots are valid; require the local player to be present.
     return (
       c?.sceneType === "live" &&
-      p.length >= 1 &&
-      true && // antiga: p.filter(...).length === 1
-      true // antiga: p.every(...)
+      Array.isArray(players) &&
+      players.length >= 1 &&
+      players.length <= 16 &&
+      players.every((p) => p && typeof p === "object") &&
+      players.some((p) => p.me === true)
     );
   }
   function geometry(c) {
