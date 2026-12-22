@@ -41,9 +41,9 @@ assert.equal(solver.worldAngle(45, "right", "front", 5), 40);
 
 // Muzzle origin transformation: facing and body tilt are deterministic.
 const origin = solver.sourcePoint({ x: 100, y: 50 }, 10, -5, "right", 0);
-assert.deepEqual({ x: origin.x, y: origin.y }, { x: 110, y: 45 });
+assert.equal(origin.x, 110);\nassert.equal(origin.y, 45);
 const mirrored = solver.sourcePoint({ x: 100, y: 50 }, 10, -5, "left", 0);
-assert.deepEqual({ x: mirrored.x, y: mirrored.y }, { x: 90, y: 45 });
+assert.equal(mirrored.x, 90);\nassert.equal(mirrored.y, 45);
 
 // Terrain bitmap uses least-significant-bit-first indexing.
 const terrain = solver.decodeTerrain("AQ==", 3, 2); // bit 0 solid
