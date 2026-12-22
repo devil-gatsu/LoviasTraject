@@ -1,1 +1,64 @@
-# LoviasTraject
+# MathMagic Aim
+
+Extensão experimental de treinamento de trajetória para **GunBound World (GBW.gg)**. O objetivo é visualizar e comparar previsões balísticas e aprender ângulos/potência. Não é um sistema de garantia de acerto.
+
+## Instalação (Chrome / Edge)
+
+1. Baixe ou clone este repositório.
+2. Abra `chrome://extensions` (Edge: `edge://extensions`).
+3. Ative **Modo do desenvolvedor**.
+4. Clique em **Carregar sem compactação** e selecione a pasta do projeto.
+5. Abra ou recarregue uma partida em GBW.gg.
+
+Após cada atualização manual dos arquivos, clique em **Recarregar** na página de extensões e atualize a partida.
+
+## Uso básico
+
+- O overlay acompanha a cena ao vivo e apresenta previsões quando os dados de câmera/estado estão disponíveis.
+- Use **Ctrl + clique** na área de jogo para marcar um ponto-alvo e solicitar a trajetória calculada (a interação pode depender do estado da partida e do módulo de overlay).
+- **Esc** limpa o alvo e a previsão.
+- A marca **MathMagic Aim** fica fixa no canto inferior direito.
+- Os dados de calibração são armazenados localmente no navegador; não há login próprio nem serviço remoto da extensão.
+
+## Componentes
+
+- `state-tracker.js`: observação e leitura de snapshots de estado.
+- `camera-live-core.js`, `camera-live.js`: coleta observacional de câmera/posição.
+- `terrain-live.js`: leitura opcional da máscara de terreno para o mobile compatível.
+- `reference-shots.js`, `shot-models.js`, `mobile-params.js`: referências e parâmetros de trajetória.
+- `physics.js`, `solver.js`: estimativa balística e ajuste por amostras.
+- `shot-specials.js`, `trico-t2.js`, `turtle-t2.js`, `boomer-curves.js`, `tornado-projection.js`: modelos especiais, com cobertura variável por mobile/tiro.
+- `trajectory.js`: overlay, seleção de alvo e fluxo de calibração.
+
+## Precisão e limitações
+
+- Os modelos não têm todos o mesmo nível de validação. Alguns são descritivos ou experimentais, outros usam amostras reais limitadas.
+- Uma previsão visual não garante impacto: vento, terreno, colisões, tiros especiais, atualização do jogo e estados de câmera podem introduzir diferenças.
+- O modelo pode indicar pouca referência disponível ou marcar a previsão como provisória. Trate isso como aviso real, não como detalhe cosmético.
+- O loader depende de detalhes internos do site GBW.gg. Quando o bundle ou protocolo mudar, a extensão pode parar de coletar dados; os hooks devem falhar sem bloquear o jogo.
+- A extensão foi concebida para observação/treinamento. Não envia comandos de rede nem altera o estado do jogo deliberadamente. A calibração pode observar eventos de disparo e ajustar dados locais.
+
+## Checklist manual de regressão
+
+Faça estes testes após atualizar a extensão ou quando GBW.gg mudar:
+
+1. Fora de uma partida: nenhum erro fatal no console e o jogo continua navegável.
+2. Entrando em uma partida: overlay aparece e a marca MathMagic Aim fica visível.
+3. Snapshot ausente/antigo ou partida carregando: não mostrar previsão baseada em dados stale.
+4. Partida multiplayer: reconhecer a cena sem assumir que só há um jogador.
+5. Ctrl + clique dentro do canvas: marcar alvo; fora do canvas ou sobre painel: não marcar.
+6. Esc: limpar alvo/resultado sem interferir no jogo.
+7. Troca de turno, mobile, tiro, direção ou canvas: cancelar/invalidar previsão anterior.
+8. Sem dados de terreno: solver funciona em modo aproximado e informa a limitação.
+9. Nak T2 com máscara: só usar máscara se sceneId, revisão e mapId coincidirem.
+10. Calibração: só aprender com evento válido, tiro/potência/ângulo compatíveis e dados recentes.
+11. Recarregar a extensão e a partida: sem duplicar overlay, listeners ou hooks.
+12. Conferir previsão contra tiros reais e registrar mobile, tiro, ângulo, potência, vento e erro de impacto antes de chamar um modelo de calibrado.
+
+## Segurança e privacidade
+
+A extensão não solicita credenciais nem possui backend. Os dados de calibração são locais. Os scripts de observação devem validar origem, tamanho e formato dos dados recebidos e evitar executar conteúdo recebido como código.
+
+## Desenvolvimento
+
+O projeto usa JavaScript vanilla e Manifest V3. Não há etapa de build configurada atualmente. Faça alterações pequenas, revise os arquivos que dependem de cada módulo e execute o checklist manual antes de publicar uma versão.
