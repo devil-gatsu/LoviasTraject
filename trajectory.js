@@ -18,8 +18,27 @@
     if (e.source !== window || e.origin !== location.origin) return;
     const m = e.data;
     if (m?.channel === "__GBW_CAMERA_LIVE_V29__" && m.type === "camera_live") {
-      frame = m.details;
-      at = performance.now();
+      const d = m.details;
+      const players = d?.scenePlayers;
+      const wellFormed =
+        d && typeof d === "object" &&
+        d.sceneType === "live" &&
+        Array.isArray(players) && players.length >= 1 && players.length <= 16 &&
+        players.every((p) => p && typeof p === "object" &&
+          finite(p.x) && finite(p.y) &&
+          typeof p.mobile === "string" && p.mobile.length <= 32) &&
+        players.some((p) => p.me === true) &&
+        typeof d.mapId === "string" && d.mapId.length <= 64 &&
+        finite(d.scale) && d.scale > 0 &&
+        finite(d.stageWidth) && d.stageWidth > 0 &&
+        finite(d.stageHeight) && d.stageHeight > 0;
+      if (wellFormed) {
+        frame = d;
+        at = performance.now();
+      } else {
+        frame = null;
+        reset();
+      }
     }
   });
   let terrainCache = null,
@@ -46,10 +65,14 @@
     const d = e.data.details;
     if (
       !d ||
+      !Number.isInteger(d.width) || d.width < 1 ||
+      !Number.isInteger(d.height) || d.height < 1 ||
+      d.width * d.height > 16000000 ||
+      typeof d.bits !== "string" ||
+      d.bits.length > Math.ceil((d.width * d.height) / 8) * 2 + 8 ||
       d.sceneId !== frame.terrainSceneId ||
       d.mapId !== frame.mapId ||
-      d.terrainRevision !== frame.terrainRevision ||
-      d.width * d.height > 16000000
+      d.terrainRevision !== frame.terrainRevision
     )
       return;
     const t = GBWSolver.decodeTerrain(d.bits, d.width, d.height);
