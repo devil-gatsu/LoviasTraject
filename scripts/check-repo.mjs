@@ -26,6 +26,10 @@ for (const script of scripts) {
 const unique = new Set(scripts);
 if (unique.size !== scripts.length) failures.push("Duplicate content script entries found.");
 
+const tests = spawnSync(process.execPath, [path.join(root, "scripts/test-solver.mjs")], { encoding: "utf8" });
+if (tests.status !== 0) failures.push("Solver unit tests failed:\\n" + tests.stdout + tests.stderr);
+else console.log(tests.stdout.trim());
+
 if (failures.length) {
   console.error("MathMagic Aim checks FAILED");
   for (const failure of failures) console.error("\n- " + failure);
