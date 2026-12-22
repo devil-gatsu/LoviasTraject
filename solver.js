@@ -1025,6 +1025,12 @@
     }
     return {
       ok: true, hit, shot, angle, clamped, facing, mobile: o.mobile, rear,
+      confidence: {
+        level: approximationOnly ? "provisional" : modelGeneric ? "experimental-base" : "experimental-specific",
+        label: approximationOnly ? "Provisória — aproximação ativa" : modelGeneric ? "Experimental — modelo base" : "Experimental — modelo específico",
+        basis: approximationOnly ? "Terreno/efeito especial ou impacto ainda não confirmado." : modelGeneric ? "Cobertura balística genérica; coeficientes não validados para este cenário." : "Modelo específico com limitações descritas nos avisos; não é garantia de acerto.",
+        calibratedForCurrentConditions: false
+      },
       tilt, dirNote:best.dirNote, stop:best.stop, experimentalSpecial:tricoT2, experimentalSS:tricoSS,
       genericREA:modelGeneric,modelStatus:modelGeneric?'experimental-base':'experimental-specific',
       modelLimitations:modelGeneric?specialLimitations((turtleT2||turtleSS)?{...spec,weave:null,split:null}:
