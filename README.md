@@ -90,3 +90,17 @@ O projeto usa JavaScript vanilla e Manifest V3. Não há etapa de build configur
 4. Verificar mudança de câmera, escala, espelhamento, terreno destruído e mudança de turno.
 5. Confirmar que Ctrl seleciona alvo, Esc limpa seleção e Alt esquerdo só inicia carga quando os dados e a solução estão atualizados.
 6. Confirmar que a extensão não envia dados de conta, chat ou partidas para serviços externos.
+
+
+## Registro de disparos para calibração
+
+Para comparar previsão e resultado observado, mantenha um registro local por tiro com estes campos (CSV ou JSON): data/hora, mobile, tiro (shot1/shot2/SS), mapa/revisão, facing, ângulo nativo, inclinação do corpo, potência enviada/observada, vento (potência e direção), posição de lançamento, ponto de impacto observado, ponto previsto, erro em pixels e notas (terreno destruído, tornado/espelho ou efeito especial). Não inclua nome de conta, ID de usuário, chat, cookies, tokens ou conteúdo de rede.
+
+**Amostra inválida para calibração:** dados incompletos, snapshot antigo, tiro de outro jogador, ângulo/potência não confirmados, câmera/escala desconhecida, terreno modificado sem revisão correspondente ou efeito especial não modelado. Marque esses registros como descartados, em vez de ajustar o solver.
+
+## Níveis de confiabilidade
+
+- **Experimental-base:** modelo genérico ou extrapolado; use como orientação visual.
+- **Experimental-específico:** modelo com tratamento especial, mas ainda sujeito a limites documentados.
+- **Provisório / aproximação:** máscara de terreno, emergência Nak ou interação especial ainda não confirmada por impactos reais.
+- **Validado para cenário limitado:** só usar esse rótulo quando houver comparação repetível com tiros reais, condições de vento/mapa/tiro descritas e erro documentado. Não generalizar para outros mobiles ou condições.
