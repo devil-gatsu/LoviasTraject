@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MathMagic Aim",
-  "version": "1.9.3",
-  "description": "Experimental GBW.gg trajectory training overlay with live physics estimates and MathMagic Aim branding.",
+  "version": "1.9.4",
+  "description": "Experimental GBW.gg trajectory training overlay with explicit model uncertainty and MathMagic Aim branding.",
   "permissions": [
     "activeTab"
   ],
