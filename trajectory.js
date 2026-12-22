@@ -647,6 +647,11 @@
       }
     }
     status.textContent = `${self.mobile} | ${c.shot} | ângulo ${c.angleWorld}° | vento ${c.windPower} / ${c.windAngleDeg}°`;
+    const modelNotice = document.createElement("div");
+    modelNotice.style.cssText = "font-size:11px;color:#ffd166;margin-top:4px";
+    modelNotice.textContent = "MODELO EXPERIMENTAL · precisão balística ainda não validada";
+    status.append(modelNotice);
+
     const power = document.createElement("div");
     power.style.cssText = "font-size:24px;font-weight:bold;color:" + color;
     power.textContent = "Força: " + result.power.toFixed(2);
