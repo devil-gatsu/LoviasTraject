@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MathMagic Aim",
-  "version": "1.9.6",
-  "description": "Experimental GBW.gg trajectory training overlay with solver regression tests, transparent confidence labels and MathMagic Aim branding.",
+  "version": "1.9.7",
+  "description": "Experimental GBW.gg trajectory training overlay with solver tests, slim trajectory rendering, live mobile/angle/fire telemetry and MathMagic Aim HUD.",
   "permissions": [
     "activeTab"
   ],
