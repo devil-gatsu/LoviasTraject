@@ -17,7 +17,7 @@ Após cada atualização manual dos arquivos, clique em **Recarregar** na págin
 - O overlay acompanha a cena ao vivo e apresenta previsões quando os dados de câmera/estado estão disponíveis.
 - Use **Ctrl + clique** na área de jogo para marcar um ponto-alvo e solicitar a trajetória calculada (a interação pode depender do estado da partida e do módulo de overlay).
 - **Esc** limpa o alvo e a previsão.
-- A marca **MathMagic Aim** fica fixa no canto inferior direito.
+- O HUD compacto **MathMagic Aim** fica no canto inferior direito e mostra mobile atual, último ângulo nativo observado e última força/tiro detectados no evento de disparo (somente observação local; se não houver evento, exibe estado vazio).
 - Os dados de calibração são armazenados localmente no navegador; não há login próprio nem serviço remoto da extensão.
 
 ## Componentes
