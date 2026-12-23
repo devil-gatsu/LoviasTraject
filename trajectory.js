@@ -2,6 +2,8 @@
   "use strict";
   let frame = null,
     at = 0,
+    lastFired = null,
+    brandHud = null,
     panel,
     overlay,
     status,
@@ -143,14 +145,19 @@
 
     // Persistent on-screen product branding, independent of trajectory state.
     const brand = document.createElement("div");
-    brand.textContent = "MathMagic Aim";
-    brand.setAttribute("role", "img");
-    brand.setAttribute("aria-label", "MathMagic Aim");
+    brand.setAttribute("role", "group");
+    brand.setAttribute("aria-label", "MathMagic Aim telemetry");
     brand.style.cssText =
-      "position:fixed;right:14px;bottom:12px;z-index:2147483647;pointer-events:none;" +
-      "padding:6px 10px;border:1px solid rgba(120,190,255,.45);border-radius:6px;" +
-      "background:rgba(10,18,32,.78);color:#8fd0ff;font:600 13px Arial,sans-serif;" +
-      "letter-spacing:.35px;text-shadow:0 1px 3px #000;box-shadow:0 2px 8px rgba(0,0,0,.25)";
+      "position:fixed;right:12px;bottom:10px;z-index:2147483647;pointer-events:none;" +
+      "padding:8px 10px;border:1px solid rgba(140,185,220,.22);border-radius:5px;" +
+      "background:rgba(8,14,24,.72);color:#d7e4ef;font:11px/1.55 Arial,sans-serif;" +
+      "letter-spacing:.15px;box-shadow:0 2px 8px rgba(0,0,0,.16);min-width:150px";
+    const title = document.createElement("div");
+    title.textContent = "MathMagic Aim";
+    title.style.cssText = "font:600 12px Arial,sans-serif;color:#91cfff;letter-spacing:.3px;margin-bottom:4px";
+    brandHud = document.createElement("div");
+    brandHud.style.cssText = "color:#c8d4df;font-weight:400;white-space:pre-line";
+    brand.append(title, brandHud);
     document.body.append(brand);
     loop();
   }
@@ -277,6 +284,22 @@
       samples,
     });
   });
+  window.addEventListener("message", (e) => {
+    const m = e.data;
+    if (e.source !== window || e.origin !== location.origin || m?.channel !== "GBW_TRAINING_FIRE_V16") return;
+    if (!finite(m.power) || m.power < 0 || m.power > 100 || !finite(m.angle)) return;
+    const self = valid(frame) ? frame.scenePlayers.find((p) => p.me) : null;
+    lastFired = { mobile: self?.mobile || "não identificado", angle: m.angle, power: m.power, shot: String(m.shot || "shot1"), at: performance.now() };
+  });
+  function updateBrandHud() {
+    const fresh = valid(frame) && performance.now() - at < 1800;
+    const self = fresh ? frame.scenePlayers.find((p) => p.me) : null;
+    const mobile = self?.mobile || "Aguardando partida";
+    const angle = self && finite(frame.angleWorld) ? `${frame.angleWorld.toFixed(1)}°` : self && finite(frame.angleRaw) ? `${frame.angleRaw.toFixed(1)}° (nativo)` : "—";
+    const fired = lastFired && performance.now() - lastFired.at < 1800000
+      ? `${lastFired.power.toFixed(1)}% · ${lastFired.shot}` : "Nenhum disparo observado";
+    if (brandHud) brandHud.textContent = `Mobile: ${mobile}\\nÚltimo ângulo: ${angle}\\nÚltima força disparada: ${fired}`;
+  }
   function ownTurn() {
     const c = frame;
     return (
@@ -475,6 +498,7 @@
   function loop() {
     requestAnimationFrame(loop);
     tickCharge();
+    updateBrandHud();
     hideGuide();
     const c = frame,
       cv = canvas();
@@ -514,12 +538,12 @@
       r: 9,
       fill: "none",
       stroke: "#ffcf56",
-      "stroke-width": 2,
+      "stroke-width": 1.25,
     });
     node("path", {
       d: `M${x - 13} ${y}h26 M${x} ${y - 13}v26`,
       stroke: "#ffcf56",
-      "stroke-width": 1.5,
+      "stroke-width": 1,
     });
     const self = c.scenePlayers.find((p) => p.me);
     if (
@@ -625,8 +649,8 @@
           .join(" "),
         fill: "none",
         stroke: underground ? "#ffd166" : color,
-        "stroke-width": underground ? 3 : 2.5,
-        "stroke-dasharray": underground ? "3 5" : "5 3",
+        "stroke-width": underground ? 1.6 : 1.25,
+        "stroke-dasharray": underground ? "2 4" : "4 3",
       });
     }
     if (entry) {
