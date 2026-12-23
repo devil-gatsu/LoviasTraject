@@ -467,8 +467,30 @@
         getComputedStyle(el).visibility === "visible"
       );
     });
-    if (!gauge || !finite(power) || power < 0 || power > 100) return false;
-    const r = gauge.getBoundingClientRect();
+    if (!finite(power) || power < 0 || power > 100) return false;
+    // O HUD de força do GBW é desenhado dentro do canvas em algumas versões;
+    // nesse caso .pgauge não existe como elemento DOM. A imagem do jogo mostra
+    // a barra nativa no canto inferior esquerdo: usamos a geometria relativa
+    // ao canvas para desenhar o marcador alinhado sobre esse HUD.
+    const r = gauge?.getBoundingClientRect();
+    let left, top, width, height;
+    if (gauge && r && r.width >= 70 && r.height >= 4) {
+      left = r.left;
+      top = r.top - 3;
+      width = r.width;
+      height = r.height + 6;
+    } else {
+      const cv = canvas();
+      const cr = cv?.getBoundingClientRect();
+      if (!cr || cr.width < 200 || cr.height < 150) return false;
+      // Referência visual do HUD inferior esquerdo (canvas 552x488 na captura).
+      const sx = cr.width / 552;
+      const sy = cr.height / 488;
+      left = cr.left + 0.5 * sx;
+      top = cr.bottom - 77 * sy;
+      width = 66 * sx;
+      height = 43 * sy;
+    }
     if (!guide) {
       guide = document.createElement("div");
       guide.setAttribute("aria-hidden", "true");
@@ -481,9 +503,9 @@
       document.body.append(guide);
     }
     guide.style.display = "block";
-    guide.style.left = r.left + (r.width * power) / 100 + "px";
-    guide.style.top = r.top - 3 + "px";
-    guide.style.height = r.height + 6 + "px";
+    guide.style.left = left + (width * power) / 100 + "px";
+    guide.style.top = top + "px";
+    guide.style.height = height + "px";
     guide.style.background = color;
     guide.firstChild.style.color = color;
     guide.firstChild.textContent = power.toFixed(2);
