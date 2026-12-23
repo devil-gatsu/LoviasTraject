@@ -457,17 +457,38 @@
     if (guide) guide.style.display = "none";
   }
   function showGuide(power, color) {
-    const gauge = [
-      ...document.querySelectorAll(".powerrow .pgauge, .pgauge"),
-    ].find((el) => {
-      const r = el.getBoundingClientRect();
-      return (
-        r.width >= 70 &&
-        r.height >= 4 &&
-        getComputedStyle(el).visibility === "visible"
-      );
+    if (!finite(power) || power < 0 || power > 100) return false;
+    // GBW UI class names can change; try known gauge selectors, then a
+    // visible power-row/container as a fallback.
+    const selectors = [
+      ".powerrow .pgauge", ".pgauge", ".powerrow .power-gauge",
+      ".powerrow .powerbar", ".powerrow [role=progressbar]",
+      "[aria-label*='power' i]", "[class*='power-gauge' i]",
+      "[class*='powerbar' i]", "[class*='gauge' i]"
+    ];
+    const candidates = selectors.flatMap(s => {
+      try { return [...document.querySelectorAll(s)]; } catch { return []; }
     });
-    if (!gauge || !finite(power) || power < 0 || power > 100) return false;
+    const usable = el => {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      return r.width >= 70 && r.height >= 4 && r.height <= 80 &&
+        r.width < window.innerWidth * .9 && cs.display !== "none" &&
+        cs.visibility === "visible" && Number(cs.opacity) > 0;
+    };
+    let gauge = [...new Set(candidates)].find(usable);
+    if (!gauge) {
+      const rows = [...document.querySelectorAll(".powerrow, [class*='power-row' i], [class*='power' i]")];
+      for (const row of rows) {
+        if (!usable(row)) continue;
+        const descendants = [...row.querySelectorAll("*")].filter(usable);
+        gauge = descendants.sort((a,b) => {
+          const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
+          return (rb.width / Math.max(1,rb.height)) - (ra.width / Math.max(1,ra.height));
+        })[0] || row;
+        break;
+      }
+    }
+    if (!gauge) return false;
     const r = gauge.getBoundingClientRect();
     if (!guide) {
       guide = document.createElement("div");
