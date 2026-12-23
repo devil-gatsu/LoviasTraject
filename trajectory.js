@@ -298,7 +298,7 @@
     const angle = self && finite(frame.angleWorld) ? `${frame.angleWorld.toFixed(1)}°` : self && finite(frame.angleRaw) ? `${frame.angleRaw.toFixed(1)}° (nativo)` : "—";
     const fired = lastFired && performance.now() - lastFired.at < 1800000
       ? `${lastFired.power.toFixed(1)}% · ${lastFired.shot}` : "Nenhum disparo observado";
-    if (brandHud) brandHud.textContent = `Mobile: ${mobile}\\nÚltimo ângulo: ${angle}\\nÚltima força disparada: ${fired}`;
+    if (brandHud) brandHud.textContent = `Mobile: ${mobile}\nÚltimo ângulo: ${angle}\nÚltima força disparada: ${fired}`;
   }
   function ownTurn() {
     const c = frame;
